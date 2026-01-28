@@ -1,5 +1,6 @@
 # env_client.py
 from time import sleep
+import time
 from typing import Any, Dict, List, Optional
 
 import requests
@@ -126,6 +127,10 @@ class EnvClient:
         EnvClient._shared_env_id = env_id
         EnvClient._shared_component_name = component_name
         logger.info(f"Created globally shared environment: {env_id} with component: {component_name}")
+        
+        # TODO
+        logger.info("waiting for env loading")
+        time.sleep(30)
         return env_id
 
     def destroy_env(self) -> bool:
