@@ -24,7 +24,7 @@ def convert_to_tasks(dataset:RLHFDataset,env_type:str, grader:str)->list[Task]:
             task_id=extras.get("task_id", ""),
             env_type=env_type,
             open_query=extras.get("open_query", False),
-            metadata=extras.get("metadata", {}),
+            metadata=extras.get("metadata", {'dummy':'dummy'}),
             query=extras.get("new_query"),  # Note: stored as "new_query" in extras
             ground_truth=extras.get("ground_truth"),
             evaluator=extras.get("evaluator", grader),
@@ -46,6 +46,10 @@ def to_rl_dataset(
         # build reward_model
         # however, it seems that BA does not rely on this attr
         ground_truth = [task_obj.ground_truth] if task_obj.ground_truth else []
+        
+        # fix pyarrow bugs
+        if len(task.metadata.values())==0:
+            task.metadata={'dummy':'dummy'}
 
         # build record
         record = {
